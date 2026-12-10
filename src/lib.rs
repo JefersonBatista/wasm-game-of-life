@@ -353,7 +353,7 @@ impl Universe {
         self.cells.set_range(.., false);
     }
 
-    pub fn cells(&self) -> *const u32 {
+    pub fn cells(&self) -> *const usize {
         self.cells.as_slice().as_ptr()
     }
 
