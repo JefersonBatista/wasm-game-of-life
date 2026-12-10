@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -31,6 +31,32 @@
   </head>
   <body>
     <div id="control">
+      <label for="start">Start from:</label>
+      <select id="start">
+        <option value="empty">Empty</option>
+        <option value="glider">Glider</option>
+        <option value="lwss">Lightweight Spaceship (LWSS)</option>
+        <option value="two_lwss_accident">Two LWSS Accident</option>
+        <option value="row">10 in a Row</option>
+        <option value="column">10 in a Column</option>
+        <option value="monster_without_death">Monster Without Death</option>
+        <option value="random">Random (20% life chance)</option>
+      </select>
+
+      <label for="rule-set">Rule set:</label>
+      <select id="rule-set">
+        <option value="life">Life (original Conway's rules) - B3/S23</option>
+        <option value="freeze">Freeze - B/S012345678</option>
+        <option value="life_without_death">
+          Life Without Death - B3/S012345678
+        </option>
+        <option value="modified_life_without_death">
+          Modified Life Without Death - B13/S012345678
+        </option>
+        <option value="maze">Maze - B3/S12345</option>
+        <option value="morley">Morley - B368/S245</option>
+      </select>
+
       <button id="play-pause"></button>
       <button id="step">step</button>
     </div>

@@ -178,6 +178,23 @@ impl PositionSet {
     pub fn empty() -> PositionSet {
         PositionSet { positions: vec![] }
     }
+
+    pub fn random(life_chance: f64) -> PositionSet {
+        let width = GRID_WIDTH;
+        let height = GRID_HEIGHT;
+
+        let size = (width * height) as usize;
+        let mut positions = vec![];
+
+        for i in 0..size {
+            let rand_num = Math::random();
+            if rand_num < life_chance {
+                positions.push((i as u32 / width, i as u32 % width));
+            }
+        }
+
+        PositionSet { positions }
+    }
 }
 
 #[wasm_bindgen]
@@ -289,31 +306,6 @@ impl Universe {
                     .positions
                     .contains(&(i as u32 / width, i as u32 % width)),
             )
-        }
-
-        // At first, the next state of every cell must be updated
-        let mut next_cells_to_be_updated = FixedBitSet::with_capacity(size);
-        next_cells_to_be_updated.set_range(.., true);
-
-        Universe {
-            rule: rule.to_bit_set(),
-            width,
-            height,
-            cells,
-            next_cells_to_be_updated,
-        }
-    }
-
-    pub fn random(life_chance: f64, rule: Rule) -> Universe {
-        let width = GRID_WIDTH;
-        let height = GRID_HEIGHT;
-
-        let size = (width * height) as usize;
-        let mut cells = FixedBitSet::with_capacity(size);
-
-        for i in 0..size {
-            let rand_num = Math::random();
-            cells.set(i, rand_num < life_chance)
         }
 
         // At first, the next state of every cell must be updated

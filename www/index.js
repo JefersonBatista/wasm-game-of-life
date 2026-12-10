@@ -9,7 +9,7 @@ async function main() {
   const ALIVE_COLOR = "#000000";
 
   // Construct the universe, and get its width and height.
-  const universe = Universe.new(PositionSet.empty(), Rule.life());
+  let universe = Universe.new(PositionSet.empty(), Rule.life());
   const width = universe.width();
   const height = universe.height();
 
@@ -26,8 +26,7 @@ async function main() {
   const universeTick = () => {
     universe.tick();
 
-    drawGrid();
-    drawCells();
+    drawBoard();
   };
 
   const renderLoop = () => {
@@ -89,6 +88,11 @@ async function main() {
     ctx.stroke();
   };
 
+  const drawBoard = () => {
+    drawGrid();
+    drawCells();
+  };
+
   const playPauseButton = document.getElementById("play-pause");
 
   const isPaused = () => animationId === null;
@@ -128,12 +132,59 @@ async function main() {
 
     universe.toggle_cell(row, col);
 
-    drawGrid();
-    drawCells();
+    drawBoard();
   });
 
-  drawGrid();
-  drawCells();
+  const starts = {
+    empty: () => PositionSet.empty(),
+    glider: () => PositionSet.glider(),
+    lwss: () => PositionSet.lwss(),
+    two_lwss_accident: () => PositionSet.two_lwss_accident(),
+    row: () => PositionSet.row(10),
+    column: () => PositionSet.column(10),
+    monster_without_death: () => PositionSet.monster_without_death(),
+    random: () => PositionSet.random(0.2),
+  };
+
+  const ruleSets = {
+    life: () => Rule.life(),
+    freeze: () => Rule.freeze(),
+    life_without_death: () => Rule.life_without_death(),
+    modified_life_without_death: () => Rule.modified_life_without_death(),
+    maze: () => Rule.maze(),
+    morley: () => Rule.morley(),
+  };
+
+  const startSelect = document.getElementById("start");
+  const ruleSelect = document.getElementById("rule-set");
+
+  startSelect.addEventListener("change", (event) => {
+    pause();
+    const selectedStart = event.currentTarget.value;
+    const selectedRule = ruleSelect.value;
+    const nextUniverse = Universe.new(
+      starts[selectedStart](),
+      ruleSets[selectedRule](),
+    );
+    universe.free();
+    universe = nextUniverse;
+    drawBoard();
+  });
+
+  ruleSelect.addEventListener("change", (event) => {
+    pause();
+    const selectedStart = startSelect.value;
+    const selectedRule = event.currentTarget.value;
+    const nextUniverse = Universe.new(
+      starts[selectedStart](),
+      ruleSets[selectedRule](),
+    );
+    universe.free();
+    universe = nextUniverse;
+    drawBoard();
+  });
+
+  drawBoard();
 
   // Start with the game paused
   pause();
